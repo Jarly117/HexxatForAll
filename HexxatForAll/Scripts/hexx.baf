@@ -1,0 +1,95 @@
+//no gender requirements
+IF
+	InParty(Myself)
+	Global("OHH_hexxatromancecheck","LOCALS",0)
+THEN
+	RESPONSE #100
+		SetInterrupt(FALSE)
+		RealSetGlobalTimer("HexxatLovetalksTimer","GLOBAL",5400)
+		SetGlobal("HexxatRomanceActive","GLOBAL",1)
+		SetGlobal("HexxatLovetalks","GLOBAL",1)
+		SetGlobal("OHH_hexxatromancecheck","LOCALS",1)
+		SetInterrupt(TRUE)
+		Continue()
+END
+
+//shut down other romances
+IF
+    InParty(Myself)
+    Global("HexxatRomanceActive","GLOBAL",2)
+    OR(2)
+        Global("AerieRomanceActive","GLOBAL",1)
+        Global("AerieRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("AerieRomanceActive","GLOBAL",3)
+END
+
+IF
+    InParty(Myself)
+    Global("HexxatRomanceActive","GLOBAL",2)
+    OR(2)
+        Global("JaheiraRomanceActive","GLOBAL",1)
+        Global("JaheiraRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("JaheiraRomanceActive","GLOBAL",3)
+END
+
+IF
+    InParty(Myself)
+    Global("HexxatRomanceActive","GLOBAL",2)
+    OR(2)
+        Global("ViconiaRomanceActive","GLOBAL",1)
+        Global("ViconiaRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("ViconiaRomanceActive","GLOBAL",3)
+END
+
+//for Hexxat Friendship compatibility
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive","GLOBAL",1)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",1)
+        Global("HexxatRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("L#HexxatFriendshipActive","GLOBAL",-1)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive","GLOBAL",2)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",1)
+        Global("HexxatRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("L#HexxatFriendshipActive","GLOBAL",-2)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive","GLOBAL",-1)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",0)
+        Global("HexxatRomanceActive","GLOBAL",3)
+THEN
+    RESPONSE #100
+        RealSetGlobalTimer("L#HexxatFriendTimer","GLOBAL",3600)
+        SetGlobal("L#HexxatFriendshipActive","GLOBAL",1)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive","GLOBAL",-2)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",0)
+        Global("HexxatRomanceActive","GLOBAL",3)
+THEN
+    RESPONSE #100
+        RealSetGlobalTimer("L#HexxatFriendTimer","GLOBAL",3600)
+        SetGlobal("L#HexxatFriendshipActive","GLOBAL",2)
+END

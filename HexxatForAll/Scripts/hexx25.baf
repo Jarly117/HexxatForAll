@@ -1,0 +1,46 @@
+//for Hexxat Friendship compatibility
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive25","GLOBAL",1)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",1)
+        Global("HexxatRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("L#HexxatFriendshipActive25","GLOBAL",-1)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive25","GLOBAL",2)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",1)
+        Global("HexxatRomanceActive","GLOBAL",2)
+THEN
+    RESPONSE #100
+        SetGlobal("L#HexxatFriendshipActive25","GLOBAL",-2)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive25","GLOBAL",-1)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",0)
+        Global("HexxatRomanceActive","GLOBAL",3)
+THEN
+    RESPONSE #100
+        RealSetGlobalTimer("L#HexxatFriendTimer25","GLOBAL",3600)
+        SetGlobal("L#HexxatFriendshipActive25","GLOBAL",1)
+END
+
+IF
+    InParty(Myself)
+    Global("L#HexxatFriendshipActive25","GLOBAL",-2)
+    OR(2)
+        Global("HexxatRomanceActive","GLOBAL",0)
+        Global("HexxatRomanceActive","GLOBAL",3)
+THEN
+    RESPONSE #100
+        RealSetGlobalTimer("L#HexxatFriendTimer25","GLOBAL",3600)
+        SetGlobal("L#HexxatFriendshipActive25","GLOBAL",2)
+END
